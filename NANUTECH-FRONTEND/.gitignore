@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+.env
+.DS_Store
+.vscode
+apps/*/.env
+coverage/
+*.lcov
+*.lcov.info
+apps/*/coverage/
+packages/*/coverage/

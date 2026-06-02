@@ -1,0 +1,270 @@
+openapi: 3.0.3
+info:
+  title: NANU TECH MVP API
+  version: 1.0.0
+  description: API del MVP web de gestion operativa de flota.
+servers:
+  - url: http://localhost:3000
+    description: Local SAM
+paths:
+  /auth/login:
+    post:
+      summary: Login
+      tags: [Auth]
+      responses:
+        "200": { description: Sesion iniciada }
+  /auth/forgot-password:
+    post:
+      summary: Solicitar recuperacion de cuenta
+      tags: [Auth]
+      responses:
+        "200": { description: Solicitud procesada }
+  /auth/forgot-password/confirm:
+    post:
+      summary: Confirmar nueva contrasena
+      tags: [Auth]
+      responses:
+        "200": { description: Contrasena actualizada }
+  /auth/me:
+    get:
+      summary: Obtener usuario autenticado
+      tags: [Auth]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Perfil autenticado }
+  /dashboard:
+    get:
+      summary: Dashboard administrador basico
+      tags: [Dashboard]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Resumen administrador }
+  /dashboard/gerencial:
+    get:
+      summary: Dashboard gerencial basico
+      tags: [Dashboard]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Resumen gerencial }
+  /camiones:
+    get:
+      summary: Listar camiones
+      tags: [Camiones]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Lista de camiones }
+    post:
+      summary: Registrar camion
+      tags: [Camiones]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "201": { description: Camion registrado }
+  /camiones/{id}:
+    get:
+      summary: Ver camion
+      tags: [Camiones]
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200": { description: Detalle de camion }
+  /camiones/panel:
+    get:
+      summary: Panel operativo de camiones
+      tags: [Camiones]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Panel operativo }
+  /camiones/exportar/csv:
+    get:
+      summary: Exportar camiones CSV
+      tags: [Camiones]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: CSV de camiones }
+  /contratos:
+    get:
+      summary: Listar contratos
+      tags: [Contratos]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Lista de contratos }
+    post:
+      summary: Crear contrato
+      tags: [Contratos]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "201": { description: Contrato creado }
+  /contratos/{id}:
+    get:
+      summary: Ver contrato
+      tags: [Contratos]
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200": { description: Detalle de contrato }
+    put:
+      summary: Editar contrato
+      tags: [Contratos]
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200": { description: Contrato actualizado }
+  /contratos/{id}/unidades:
+    put:
+      summary: Asignar unidades a contrato
+      tags: [Contratos]
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200": { description: Unidades asignadas }
+  /contratos/indicadores:
+    get:
+      summary: Indicadores de contratos
+      tags: [Contratos]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Indicadores }
+  /contratos/vigentes:
+    get:
+      summary: Contratos vigentes
+      tags: [Contratos]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Contratos vigentes }
+  /jornadas:
+    get:
+      summary: Listar jornadas
+      tags: [Jornadas]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Lista de jornadas }
+    post:
+      summary: Registrar jornada
+      tags: [Jornadas]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "201": { description: Jornada registrada }
+  /jornadas/exportar:
+    get:
+      summary: Exportar jornadas
+      tags: [Jornadas]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Exportacion de jornadas }
+  /jornadas/actual/{conductorId}:
+    get:
+      summary: Jornada asignada del chofer
+      tags: [Jornadas]
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - name: conductorId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Jornada actual }
+  /jornadas/iniciar:
+    post:
+      summary: Iniciar turno
+      tags: [Jornadas]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Turno iniciado }
+  /jornadas/finalizar:
+    post:
+      summary: Finalizar turno
+      tags: [Jornadas]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Turno finalizado }
+  /alertas/activas:
+    get:
+      summary: Alertas administrativas activas
+      tags: [Alertas]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Alertas activas }
+  /alertas/sos:
+    post:
+      summary: Crear SOS desde chofer
+      tags: [Alertas]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "201": { description: SOS registrado }
+  /alertas/auxilio:
+    post:
+      summary: Crear auxilio desde chofer
+      tags: [Alertas]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "201": { description: Auxilio registrado }
+  /alertas/{id}/resolver:
+    put:
+      summary: Resolver alerta
+      tags: [Alertas]
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200": { description: Alerta resuelta }
+  /alertas/{id}/estado:
+    put:
+      summary: Cambiar estado de alerta
+      tags: [Alertas]
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200": { description: Estado actualizado }
+  /dashboard/auditoria:
+    get:
+      summary: Auditoria de accesos
+      tags: [Auditoria]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Eventos de acceso }
+  /conductores/dashboard/resumen:
+    get:
+      summary: Resumen de conductores
+      tags: [Conductores]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Resumen de conductores }
+  /conductores/dashboard/listado:
+    get:
+      summary: Listado de conductores
+      tags: [Conductores]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Conductores }
+  /conductores:
+    get:
+      summary: Consulta de conductores
+      tags: [Conductores]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Conductores }
+  /unidades/disponibles:
+    get:
+      summary: Unidades disponibles para asignacion
+      tags: [Unidades]
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Unidades disponibles }
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string

@@ -1,0 +1,169 @@
+@import './variables.css';
+
+/* ============================================================================
+   PÁGINA PRINCIPAL
+   ============================================================================ */
+
+.pagina-turno {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--espacio-lg);
+  min-height: 100vh;
+}
+
+.pagina-turno--cargando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagina-titulo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-gris-900);
+  margin-bottom: var(--espacio-lg);
+  text-align: center;
+}
+
+/* ============================================================================
+   ESTADÍSTICAS
+   ============================================================================ */
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--espacio-lg);
+  margin-top: var(--espacio-2xl);
+  margin-bottom: var(--espacio-2xl);
+}
+
+.estadistica-card {
+  background: linear-gradient(135deg, var(--color-blanco), var(--color-gris-50));
+  border: 1px solid var(--color-gris-200);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-xl);
+  text-align: center;
+  box-shadow: var(--sombra-sm);
+  transition: all var(--transicion-normal);
+}
+
+.estadistica-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-lg);
+  border-color: var(--color-primario-claro);
+}
+
+.estadistica-numero {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primario), var(--color-primario-claro));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--espacio-sm);
+}
+
+.estadistica-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-gris-900);
+  margin-bottom: var(--espacio-xs);
+}
+
+.estadistica-detalle {
+  font-size: 0.875rem;
+  color: var(--color-gris-600);
+}
+
+/* ============================================================================
+   BOTONES
+   ============================================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-sm);
+  padding: var(--espacio-md) var(--espacio-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  transition: all var(--transicion-normal);
+  font-family: inherit;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Variantes de Botones */
+.btn--primario {
+  background: linear-gradient(135deg, var(--color-primario), var(--color-primario-claro));
+  color: var(--color-blanco);
+  box-shadow: var(--sombra-md);
+}
+
+.btn--primario:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-lg);
+}
+
+.btn--secundario {
+  background: var(--color-gris-200);
+  color: var(--color-gris-900);
+  border: 1px solid var(--color-gris-300);
+}
+
+.btn--secundario:hover:not(:disabled) {
+  background: var(--color-gris-300);
+  border-color: var(--color-gris-400);
+}
+
+.btn--peligro {
+  background: var(--color-peligro);
+  color: var(--color-blanco);
+}
+
+.btn--peligro:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.btn--advertencia {
+  background: var(--color-advertencia);
+  color: var(--color-blanco);
+}
+
+.btn--advertencia:hover:not(:disabled) {
+  background: #ea580c;
+}
+
+.btn--grande {
+  width: 100%;
+  padding: var(--espacio-lg);
+  font-size: 1.125rem;
+  min-height: 56px;
+}
+
+.btn--emergencia {
+  flex: 1;
+}
+
+.btn .icono {
+  font-size: 1.25em;
+}
+
+/* Acciones de Emergencia */
+.acciones-emergencia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-md);
+  margin-bottom: var(--espacio-lg);
+  width: 100%;
+}

@@ -1,0 +1,39 @@
+# Archivos/carpetas que no deben subirse al PR
+env*.yaml
+env*.yml
+*.local.yaml
+*.local.yml
+!template.yaml
+!openapi-latest.yaml
+!openapi-generated.yaml
+node_modules/
+.aws-sam/
+env.json
+
+# Dependencias
+node_modules/
+
+# Build de SAM
+.aws-sam/
+build/
+dist/
+
+# Variables de entorno locales
+env.json
+
+# Logs
+*.log
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+coverage/
+.env
+.env.local
+.env.*.local
